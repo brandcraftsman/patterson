@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greg Patterson Construction | General Contractor, Southern California</title>
+<meta name="description" content="Licensed general contractor for new commercial and residential construction, tenant improvements, additions and remodels. Helping Southern California grow for over 30 years. CA License #838652.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blueprint: #123b6b;
+    --blueprint-deep: #0c2a4f;
+    --ink: #0e1b2c;
+    --concrete: #ecedea;
+    --paper: #f8f9f7;
+    --line: #f4f8fc;
+    --vial: #f2c230;
+    --slate: #55606b;
+    --rule: #c9cdc8;
+    --wrap: 72rem;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--concrete);
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--vial); outline-offset: 3px; }
+
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--vial); color: var(--ink); padding: .75rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: .85rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.2;
+  }
+  .btn-call { background: var(--vial); color: var(--ink); }
+  .btn-call:hover { background: #ffd54d; }
+  .btn-ghost { border-color: rgba(244, 248, 252, .55); color: var(--line); }
+  .btn-ghost:hover { border-color: var(--line); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-dark:hover { background: var(--blueprint); }
+  .btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  /* Header */
+  .site-header { background: var(--blueprint-deep); color: var(--line); }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem; padding-block: 1rem;
+  }
+  .wordmark { text-decoration: none; line-height: 1.1; }
+  .wordmark strong {
+    display: block;
+    font-stretch: 125%; font-style: italic; font-weight: 800;
+    font-size: 1.2rem; letter-spacing: -.01em;
+  }
+  .wordmark span { font-size: .875rem; opacity: .8; }
+  .site-nav { display: flex; align-items: center; gap: 1.75rem; }
+  .site-nav a:not(.btn) { text-decoration: none; font-size: .975rem; opacity: .88; }
+  .site-nav a:not(.btn):hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+  .site-header .btn { padding: .6rem 1rem; font-size: .975rem; white-space: nowrap; }
+
+  /* Hero */
+  .hero {
+    color: var(--line);
+    background-color: var(--blueprint);
+    background-image:
+      linear-gradient(rgba(244, 248, 252, .06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 248, 252, .06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 6.5rem);
+  }
+  .hero h1 {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .hero p {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    font-size: 1.1875rem;
+    color: rgba(244, 248, 252, .86);
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.25rem; }
+
+  .elevation { width: 100%; height: auto; }
+  .elevation line, .elevation path, .elevation rect {
+    fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: square;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: draw 1s ease-out forwards;
+  }
+  .elevation .ground line, .elevation .ground rect { animation-delay: .1s; }
+  .elevation .walls line { animation-delay: .55s; }
+  .elevation .roof line, .elevation .roof path { animation-delay: 1.05s; }
+  .elevation .dims line { stroke: var(--vial); stroke-width: 1.2; animation-delay: 1.6s; }
+  .elevation text {
+    fill: var(--vial); font-size: 13.5px; font-weight: 500; font-stretch: 110%;
+    opacity: 0; animation: fade .5s ease-out 2.1s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* Sections */
+  .section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .section h2 {
+    font-stretch: 125%; font-weight: 800;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.08; letter-spacing: -.02em;
+    max-width: 22ch;
+  }
+  .section .lede { margin-top: 1rem; max-width: 38rem; color: var(--slate); font-size: 1.125rem; }
+
+  /* Services */
+  .services {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0; margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+  }
+  .service { padding: 1.75rem 2rem 0 0; }
+  .service + .service { padding-left: 2rem; border-left: 1px solid var(--rule); }
+  .service h3 {
+    font-stretch: 112%; font-weight: 700; font-size: 1.3125rem; line-height: 1.2;
+    min-height: 2.4em;
+  }
+  .service p { margin-top: .75rem; color: var(--slate); }
+
+  /* Schedule */
+  .scope { background: var(--paper); border-block: 1px solid var(--rule); }
+  .schedule { margin: 2.5rem 0 0; border-top: 2px solid var(--ink); }
+  .schedule div {
+    display: grid; grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 1.5rem; padding-block: 1.15rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .schedule dt { font-weight: 700; font-stretch: 112%; }
+  .schedule dd { margin: 0; }
+  .schedule ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+  .schedule li {
+    padding: .3rem .75rem; border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--concrete); font-size: 1rem;
+  }
+  .scope .more { margin-top: 1.5rem; color: var(--slate); }
+  .scope .more a { color: var(--blueprint); font-weight: 700; }
+
+  /* License */
+  .license .wrap {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem; align-items: center;
+  }
+  .placard {
+    border: 2px solid var(--ink); border-radius: 6px;
+    padding: 1.5rem 2rem; background: var(--paper); text-align: center; min-width: 17rem;
+  }
+  .placard small { display: block; font-size: .9375rem; color: var(--slate); }
+  .placard strong {
+    display: block; font-stretch: 125%; font-weight: 800;
+    font-size: 2.5rem; letter-spacing: -.01em; line-height: 1.15; margin-block: .2rem .9rem;
+  }
+  .placard .btn { padding: .55rem .9rem; font-size: .9375rem; }
+  .license-actions { margin-top: 1.75rem; }
+
+  /* Contact */
+  .contact { background: var(--vial); }
+  .contact .wrap { text-align: left; }
+  .contact .lede { color: var(--ink); }
+  .phone {
+    display: inline-block; margin-top: 1.5rem;
+    font-stretch: 125%; font-weight: 800; font-style: italic;
+    font-size: clamp(2.5rem, 9vw, 6.5rem);
+    line-height: 1; letter-spacing: -.03em;
+    text-decoration: none; color: var(--ink);
+  }
+  .phone:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+
+  /* Footer */
+  .site-footer { background: var(--blueprint-deep); color: rgba(244, 248, 252, .82); font-size: .9375rem; }
+  .site-footer .wrap {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2.5rem;
+    padding-block: 2rem;
+  }
+  .site-footer p + p { margin-top: .25rem; }
+  .site-footer .creed { text-align: right; }
+
+  @media (max-width: 56rem) {
+    .site-nav a:not(.btn) { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; border-top: 0; margin-top: 2rem; }
+    .service, .service + .service {
+      padding: 1.5rem 0; border-left: 0; border-top: 1px solid var(--rule);
+    }
+    .service:first-child { border-top: 2px solid var(--ink); }
+    .service h3 { min-height: 0; }
+    .schedule div { grid-template-columns: 1fr; gap: .6rem; }
+    .license .wrap { grid-template-columns: 1fr; }
+    .placard { justify-self: start; }
+    .site-footer .creed { text-align: left; }
+  }
+  @media (max-width: 26rem) {
+    .wordmark strong { font-size: 1rem; }
+    .wordmark span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .elevation line, .elevation path, .elevation rect { animation: none; stroke-dashoffset: 0; }
+    .elevation text { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Greg Patterson Construction, home">
+      <strong>Greg Patterson Construction</strong>
+      <span>General contractor</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#scope">What we build</a>
+      <a href="#license">License</a>
+      <a class="btn btn-call" href="tel:+19513230213">Call 951-323-0213</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Helping Southern California grow for over 30 years</h1>
+        <p>Greg Patterson Construction is a licensed general contractor for new commercial and residential construction, tenant improvements, additions and remodels.</p>
+        <div class="hero-actions">
+          <a class="btn btn-call" href="tel:+19513230213">Call 951-323-0213</a>
+          <a class="btn btn-ghost" href="#scope">See what we build</a>
+        </div>
+      </div>
+
+      <svg class="elevation" viewBox="0 0 560 410" role="img" aria-label="Framing drawing of a building, dimensioned: 30 plus years building Southern California, foundation to finish">
+        <g class="ground">
+          <line pathLength="1" x1="20" y1="350" x2="540" y2="350"/>
+          <rect pathLength="1" x="90" y="335" width="380" height="15"/>
+        </g>
+        <g class="walls">
+          <line pathLength="1" x1="100" y1="335" x2="460" y2="335"/>
+          <line pathLength="1" x1="100" y1="215" x2="460" y2="215"/>
+          <line pathLength="1" x1="100" y1="221" x2="460" y2="221"/>
+          <line pathLength="1" x1="100" y1="335" x2="100" y2="221"/>
+          <line pathLength="1" x1="130" y1="335" x2="130" y2="221"/>
+          <line pathLength="1" x1="160" y1="335" x2="160" y2="221"/>
+          <line pathLength="1" x1="190" y1="335" x2="190" y2="221"/>
+          <line pathLength="1" x1="220" y1="335" x2="220" y2="221"/>
+          <line pathLength="1" x1="250" y1="335" x2="250" y2="221"/>
+          <line pathLength="1" x1="280" y1="250" x2="280" y2="221"/>
+          <line pathLength="1" x1="310" y1="335" x2="310" y2="221"/>
+          <line pathLength="1" x1="340" y1="335" x2="340" y2="221"/>
+          <line pathLength="1" x1="370" y1="335" x2="370" y2="221"/>
+          <line pathLength="1" x1="400" y1="335" x2="400" y2="221"/>
+          <line pathLength="1" x1="430" y1="335" x2="430" y2="221"/>
+          <line pathLength="1" x1="460" y1="335" x2="460" y2="221"/>
+          <line pathLength="1" x1="250" y1="250" x2="310" y2="250"/>
+          <line pathLength="1" x1="250" y1="258" x2="310" y2="258"/>
+        </g>
+        <g class="roof">
+          <line pathLength="1" x1="280" y1="110" x2="80" y2="222"/>
+          <line pathLength="1" x1="280" y1="110" x2="480" y2="222"/>
+          <line pathLength="1" x1="280" y1="122" x2="114" y2="215"/>
+          <line pathLength="1" x1="280" y1="122" x2="446" y2="215"/>
+          <line pathLength="1" x1="280" y1="122" x2="280" y2="215"/>
+          <line pathLength="1" x1="280" y1="215" x2="197" y2="168"/>
+          <line pathLength="1" x1="280" y1="215" x2="363" y2="168"/>
+        </g>
+        <g class="dims">
+          <line pathLength="1" x1="100" y1="358" x2="100" y2="394"/>
+          <line pathLength="1" x1="460" y1="358" x2="460" y2="394"/>
+          <line pathLength="1" x1="100" y1="388" x2="460" y2="388"/>
+          <line pathLength="1" x1="95" y1="393" x2="105" y2="383"/>
+          <line pathLength="1" x1="455" y1="393" x2="465" y2="383"/>
+          <line pathLength="1" x1="488" y1="110" x2="524" y2="110"/>
+          <line pathLength="1" x1="518" y1="110" x2="518" y2="350"/>
+          <line pathLength="1" x1="513" y1="115" x2="523" y2="105"/>
+          <line pathLength="1" x1="513" y1="355" x2="523" y2="345"/>
+        </g>
+        <text x="280" y="380" text-anchor="middle">30+ years building Southern California</text>
+        <text x="510" y="230" text-anchor="middle" transform="rotate(-90 510 230)">foundation to finish</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <h2>One contractor for the whole job</h2>
+      <p class="lede">From a new commercial building to a repair around the house, you deal with the same licensed general contractor.</p>
+
+      <div class="services">
+        <article class="service">
+          <h3>New construction</h3>
+          <p>Commercial and residential buildings from the ground up, including tenant improvements and metal buildings.</p>
+        </article>
+        <article class="service">
+          <h3>Remodeling and home improvements</h3>
+          <p>Additions and remodels, plus upgrades like hardwood flooring, finish carpentry, roofing and decks.</p>
+        </article>
+        <article class="service">
+          <h3>Handyman and home repair services</h3>
+          <p>Smaller jobs and repairs, done to the same standard as the big ones.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section scope" id="scope">
+    <div class="wrap">
+      <h2>What we build</h2>
+      <p class="lede">The trades we handle, in roughly the order a building goes up.</p>
+
+      <dl class="schedule">
+        <div>
+          <dt>Project types</dt>
+          <dd><ul>
+            <li>New commercial construction</li>
+            <li>New residential construction</li>
+            <li>Tenant improvements</li>
+            <li>Additions</li>
+            <li>Remodels</li>
+          </ul></dd>
+        </div>
+        <div>
+          <dt>Groundwork</dt>
+          <dd><ul>
+            <li>Concrete</li>
+            <li>Foundations</li>
+            <li>Retaining walls</li>
+          </ul></dd>
+        </div>
+        <div>
+          <dt>Structure</dt>
+          <dd><ul>
+            <li>Framing</li>
+            <li>Roofing</li>
+            <li>Metal buildings</li>
+          </ul></dd>
+        </div>
+        <div>
+          <dt>Finish</dt>
+          <dd><ul>
+            <li>Finish carpentry</li>
+            <li>Hardwood flooring</li>
+          </ul></dd>
+        </div>
+        <div>
+          <dt>Outdoors</dt>
+          <dd><ul>
+            <li>Decks</li>
+            <li>Decorative wood and iron gates</li>
+          </ul></dd>
+        </div>
+      </dl>
+
+      <p class="more">And more. If your job isn't listed, <a href="tel:+19513230213">call and ask</a>.</p>
+    </div>
+  </section>
+
+  <section class="section license" id="license">
+    <div class="wrap">
+      <div>
+        <h2>Licensed in California. Check it yourself.</h2>
+        <p class="lede">Look up our license number on the Contractors State License Board site to confirm it is active before you hire us.</p>
+        <div class="license-actions">
+          <a class="btn btn-dark" href="https://www2.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" target="_blank" rel="noopener">Check the license at CSLB</a>
+        </div>
+      </div>
+      <div class="placard">
+        <small>CA contractor license</small>
+        <strong>#838652</strong>
+        <button class="btn btn-outline" type="button" id="copy-license" data-number="838652">Copy number</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2>Call to talk through your job</h2>
+      <p class="lede">Tell us what you want built, remodeled or fixed, and where.</p>
+      <a class="phone" href="tel:+19513230213">951-323-0213</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>&copy; <span id="year">2026</span> Greg Patterson Construction</p>
+      <p>General contractor, CA License #838652</p>
+    </div>
+    <div class="creed">
+      <p>Please support our troops</p>
+      <p>In God We Trust</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const copyBtn = document.getElementById('copy-license');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.number);
+      copyBtn.textContent = 'Copied';
+    } catch (err) {
+      copyBtn.textContent = 'Select the number to copy';
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copy number'; }, 2000);
+  });
+</script>
+</body>
+</html>
